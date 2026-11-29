@@ -22,9 +22,9 @@ High-performance CPU cryptocurrency miner for **Windows x64**, **Linux x64**, an
 
 Download the latest release and verify integrity with `SHA256SUMS` from the [Releases](https://github.com/super-full/rigs-miner/releases/latest) page:
 
-- **Windows x64:** `rigsminer-1.0.0-windows-x64.zip`
-- **Linux x64:** `rigsminer-1.0.0-linux-x64.tar.gz`
-- **HiveOS Custom Miner:** `rigsminer-1.0.0.tar.gz`
+- **Windows x64:** `rigsminer-1.1.0-windows-x64.zip`
+- **Linux x64:** `rigsminer-1.1.0-linux-x64.tar.gz`
+- **HiveOS Custom Miner:** `rigsminer-1.1.0.tar.gz`
 - **Checksums:** `SHA256SUMS`
 
 ---
@@ -33,7 +33,7 @@ Download the latest release and verify integrity with `SHA256SUMS` from the [Rel
 
 ### Windows x64
 
-1. Extract `rigsminer-1.0.0-windows-x64.zip`.
+1. Extract `rigsminer-1.1.0-windows-x64.zip`.
 2. Edit `start-xmr.bat` with your pool, wallet, and worker name (or run directly from Command Prompt / PowerShell):
 
 ```bat
@@ -45,8 +45,8 @@ rigsminer.exe --algo randomx --pool stratum+ssl://YOUR_POOL:PORT --wallet YOUR_W
 ### Linux x64
 
 ```bash
-tar -xzf rigsminer-1.0.0-linux-x64.tar.gz
-cd rigsminer-1.0.0-linux-x64
+tar -xzf rigsminer-1.1.0-linux-x64.tar.gz
+cd rigsminer-1.1.0-linux-x64
 sudo ./setup-linux.sh   # optional: prepares Huge Pages and MSR access
 ./rigsminer --algo randomx --pool stratum+ssl://YOUR_POOL:PORT --wallet YOUR_WALLET --worker rig1
 ```
@@ -58,7 +58,7 @@ In your HiveOS **Flight Sheet** → **Custom** miner → **Setup Miner Config**:
 | Field | Value |
 | --- | --- |
 | **Miner name** | `rigsminer` *(auto-filled from URL)* |
-| **Installation URL** | `https://github.com/super-full/rigs-miner/releases/download/v1.0.0/rigsminer-1.0.0.tar.gz` |
+| **Installation URL** | `https://github.com/super-full/rigs-miner/releases/download/v1.1.0/rigsminer-1.1.0.tar.gz` |
 | **Hash algorithm** | `randomx` |
 | **Wallet and worker template** | `%WAL%.%WORKER_NAME%` |
 | **Pool URL** | `stratum+ssl://YOUR_POOL:PORT` *(or `YOUR_POOL:PORT` for TCP)* |

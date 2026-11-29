@@ -19,7 +19,9 @@ RigsMiner includes and links the following third-party open-source components un
 - **Copyright:** The OpenSSL Project Authors
 - **License:** Apache-2.0
 
-## WinRing0 (Windows x64 optional MSR / RAPL driver support)
-- **Source:** OpenLibSys.org
-- **License:** BSD (permissive)
-- Used exclusively for optional hardware MSR prefetch tuning and read-only RAPL power telemetry on Windows when permitted by the operating system.
+## PawnIO & PawnIO.Modules (Windows x64 MSR / RAPL driver support)
+- **Driver Source:** https://github.com/namazso/PawnIO (v2.2.0, unmodified Microsoft WHQL-signed driver)
+- **Modules Source:** https://github.com/namazso/PawnIO.Modules (v0.2.12, unmodified signed `AMDFamily17` and `IntelMSR` modules)
+- **Copyright:** namazso and contributors
+- **License:** PawnIO under GPL-2.0-or-later with the upstream independent-module `DeviceIoControl` interface exception (`licenses/LICENSE.PawnIO.GPL-2.0.txt`); PawnIO.Modules under LGPL-2.1-or-later (`licenses/LICENSE.PawnIO-Modules.LGPL-2.1.txt`).
+- RigsMiner communicates with the unmodified PawnIO driver solely through its documented `DeviceIoControl` interface for optional hardware MSR prefetch tuning and read-only RAPL power telemetry on Windows.
