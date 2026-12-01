@@ -119,7 +119,7 @@ All GPU clock, offset, fan, and power-limit settings are applied via NVML (requi
 | `--lock-mclock MHZ` | Lock GPU memory clock in MHz (e.g. `--lock-mclock 5001`) |
 | `--cclock-offset MHZ` | Signed GPU core clock offset in MHz (e.g. `--cclock-offset 200` or `-100`) |
 | `--mclock-offset MHZ` | Signed GPU memory clock offset in MHz (e.g. `--mclock-offset 1000`) |
-| `--fan PCT` | Fixed GPU fan speed percentage (`0`–`100`; restores auto fan on exit) |
+| `--fan 0-100` | Fixed GPU fan speed percentage (e.g. `--fan 70`; restores auto fan on exit) |
 | `--power-limit WATTS` | GPU power limit in Watts (e.g. `--power-limit 100`) |
 
 ---
