@@ -12,6 +12,7 @@ High-performance **CPU & NVIDIA GPU** cryptocurrency miner for **Windows x64**, 
 | --- | --- | --- | --- |
 | RandomX (Monero, Zephyr, etc.) | `randomx` / `rx/0` | CPU (x64) | **1.0%** |
 | RandomX v2 | `rx/2` | CPU (x64) | **1.0%** |
+| Zecnero (ZMR) | `randomzecnero` / `rx/zecnero2` | CPU (x64) | **1.0%** |
 | Autolykos2 (Ergo) | `autolykos2` / `ergo` | NVIDIA GPU (GTX 10xx – RTX 50xx, 8 GB+ VRAM) | **1.0%** |
 
 - Supports both **TCP** (`stratum+tcp://`) and **SSL/TLS** (`stratum+ssl://` or `--tls`) Stratum connections.
@@ -24,9 +25,9 @@ High-performance **CPU & NVIDIA GPU** cryptocurrency miner for **Windows x64**, 
 
 Download the latest release and verify integrity with `SHA256SUMS.txt` from the [Releases](https://github.com/super-full/rigs-miner/releases/latest) page:
 
-- **Windows x64:** `rigsminer-1.2.0-windows-x64.zip`
-- **Linux x64:** `rigsminer-1.2.0-linux-x64.tar.gz`
-- **HiveOS Custom Miner:** `rigsminer-1.2.0.tar.gz`
+- **Windows x64:** `rigsminer-1.4.0-windows-x64.zip`
+- **Linux x64:** `rigsminer-1.4.0-linux-x64.tar.gz`
+- **HiveOS Custom Miner:** `rigsminer-1.4.0.tar.gz`
 - **Checksums:** `SHA256SUMS.txt`
 
 ---
@@ -35,12 +36,15 @@ Download the latest release and verify integrity with `SHA256SUMS.txt` from the 
 
 ### Windows x64
 
-1. Extract `rigsminer-1.2.0-windows-x64.zip`.
-2. Edit `start-xmr.bat` (CPU) or `start-ergo.bat` (NVIDIA GPU) with your pool, wallet, and worker name, or run directly:
+1. Extract `rigsminer-1.4.0-windows-x64.zip`.
+2. Edit `start-xmr.bat` / `start-zecnero.bat` (CPU) or `start-ergo.bat` (NVIDIA GPU) with your pool, wallet, and worker name, or run directly:
 
 ```bat
 REM CPU — RandomX
 rigsminer.exe --algo randomx --pool stratum+ssl://YOUR_POOL:PORT --wallet YOUR_WALLET --worker rig1
+
+REM CPU — Zecnero (ZMR)
+rigsminer.exe --algo randomzecnero --pool stratum+ssl://YOUR_ZECNERO_POOL:PORT --wallet YOUR_ZECNERO_WALLET.rig1 --huge-pages
 
 REM NVIDIA GPU — Autolykos2 (Ergo)
 rigsminer.exe --algo autolykos2 --pool YOUR_ERGO_POOL:PORT --wallet YOUR_ERGO_WALLET --worker rig1 --gpus 0
@@ -51,12 +55,15 @@ rigsminer.exe --algo autolykos2 --pool YOUR_ERGO_POOL:PORT --wallet YOUR_ERGO_WA
 ### Linux x64
 
 ```bash
-tar -xzf rigsminer-1.2.0-linux-x64.tar.gz
-cd rigsminer-1.2.0-linux-x64
+tar -xzf rigsminer-1.4.0-linux-x64.tar.gz
+cd rigsminer-1.4.0-linux-x64
 
 # CPU — RandomX
 sudo ./setup-linux.sh   # optional: prepares Huge Pages and MSR access
 ./rigsminer --algo randomx --pool stratum+ssl://YOUR_POOL:PORT --wallet YOUR_WALLET --worker rig1
+
+# CPU — Zecnero (ZMR)
+./rigsminer --algo randomzecnero --pool stratum+ssl://YOUR_ZECNERO_POOL:PORT --wallet YOUR_ZECNERO_WALLET.rig1 --huge-pages
 
 # NVIDIA GPU — Autolykos2 (Ergo)
 ./rigsminer --algo autolykos2 --pool YOUR_ERGO_POOL:PORT --wallet YOUR_ERGO_WALLET --worker rig1 --gpus 0
@@ -69,8 +76,8 @@ In your HiveOS **Flight Sheet** → **Custom** miner → **Setup Miner Config**:
 | Field | Value |
 | --- | --- |
 | **Miner name** | `rigsminer` *(auto-filled from URL)* |
-| **Installation URL** | `https://github.com/super-full/rigs-miner/releases/download/v1.2.0/rigsminer-1.2.0.tar.gz` |
-| **Hash algorithm** | `randomx` or `autolykos2` |
+| **Installation URL** | `https://github.com/super-full/rigs-miner/releases/download/v1.4.0/rigsminer-1.4.0.tar.gz` |
+| **Hash algorithm** | `randomx`, `randomzecnero`, or `autolykos2` |
 | **Wallet and worker template** | `%WAL%.%WORKER_NAME%` |
 | **Pool URL** | `stratum+ssl://YOUR_POOL:PORT` *(or `YOUR_POOL:PORT` for TCP)* |
 | **Pass** | `x` |
@@ -88,7 +95,7 @@ Usage: rigsminer --algo ALGO --pool HOST:PORT --wallet ADDRESS [OPTIONS]
 
 | Option | Description |
 | --- | --- |
-| `--algo ALGO` | Algorithm: `randomx` / `rx/0` (default), `rx/2`, or `autolykos2` / `ergo` |
+| `--algo ALGO` | Algorithm: `randomx` / `rx/0` (default), `rx/2`, `randomzecnero` / `rx/zecnero2`, or `autolykos2` / `ergo` |
 | `--pool URL` | Pool address (`host:port`, `stratum+tcp://host:port`, or `stratum+ssl://host:port`) |
 | `--wallet ADDR` | Mining wallet / pool username |
 | `--pass TEXT` | Pool password (default: `x`) |
