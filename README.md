@@ -25,9 +25,9 @@ High-performance **CPU & NVIDIA GPU** cryptocurrency miner for **Windows x64**, 
 
 Download the latest release and verify integrity with `SHA256SUMS.txt` from the [Releases](https://github.com/super-full/rigs-miner/releases/latest) page:
 
-- **Windows x64:** `rigsminer-1.4.0-windows-x64.zip`
-- **Linux x64:** `rigsminer-1.4.0-linux-x64.tar.gz`
-- **HiveOS Custom Miner:** `rigsminer-1.4.0.tar.gz`
+- **Windows x64:** `rigsminer-1.4.1-windows-x64.zip`
+- **Linux x64:** `rigsminer-1.4.1-linux-x64.tar.gz`
+- **HiveOS Custom Miner:** `rigsminer-1.4.1.tar.gz`
 - **Checksums:** `SHA256SUMS.txt`
 
 ---
@@ -36,7 +36,7 @@ Download the latest release and verify integrity with `SHA256SUMS.txt` from the 
 
 ### Windows x64
 
-1. Extract `rigsminer-1.4.0-windows-x64.zip`.
+1. Extract `rigsminer-1.4.1-windows-x64.zip`.
 2. Edit `start-xmr.bat` / `start-zecnero.bat` (CPU) or `start-ergo.bat` (NVIDIA GPU) with your pool, wallet, and worker name, or run directly:
 
 ```bat
@@ -55,8 +55,8 @@ rigsminer.exe --algo autolykos2 --pool YOUR_ERGO_POOL:PORT --wallet YOUR_ERGO_WA
 ### Linux x64
 
 ```bash
-tar -xzf rigsminer-1.4.0-linux-x64.tar.gz
-cd rigsminer-1.4.0-linux-x64
+tar -xzf rigsminer-1.4.1-linux-x64.tar.gz
+cd rigsminer-1.4.1-linux-x64
 
 # CPU — RandomX
 sudo ./setup-linux.sh   # optional: prepares Huge Pages and MSR access
@@ -76,7 +76,7 @@ In your HiveOS **Flight Sheet** → **Custom** miner → **Setup Miner Config**:
 | Field | Value |
 | --- | --- |
 | **Miner name** | `rigsminer` *(auto-filled from URL)* |
-| **Installation URL** | `https://github.com/super-full/rigs-miner/releases/download/v1.4.0/rigsminer-1.4.0.tar.gz` |
+| **Installation URL** | `https://github.com/super-full/rigs-miner/releases/download/v1.4.1/rigsminer-1.4.1.tar.gz` |
 | **Hash algorithm** | `randomx`, `randomzecnero`, or `autolykos2` |
 | **Wallet and worker template** | `%WAL%.%WORKER_NAME%` |
 | **Pool URL** | `stratum+ssl://YOUR_POOL:PORT` *(or `YOUR_POOL:PORT` for TCP)* |
