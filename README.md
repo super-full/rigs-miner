@@ -14,9 +14,11 @@ High-performance **CPU & NVIDIA GPU** cryptocurrency miner for **Windows x64**, 
 | RandomX v2 | `rx/2` | CPU (x64) | **1.0%** |
 | Zecnero (ZMR) | `randomzecnero` / `rx/zecnero2` | CPU (x64) | **1.0%** |
 | Autolykos2 (Ergo) | `autolykos2` / `ergo` | NVIDIA GPU (GTX 10xx – RTX 50xx, 8 GB+ VRAM) | **1.0%** |
+| Octopus (Conflux CFX) | `octopus` | NVIDIA GPU (RTX 20xx – RTX 50xx, 10 GB+ VRAM) | **1.0%** |
 
-- Supports both **TCP** (`stratum+tcp://`) and **SSL/TLS** (`stratum+ssl://` or `--tls`) Stratum connections.
-- Supports running **CPU (RandomX)** and **GPU (Autolykos2)** instances simultaneously on the same machine.
+- **Automatic TCP / SSL (TLS) detection:** paste any pool address (`host:port`, `stratum+tcp://...`, or `stratum+ssl://...`) and RigsMiner automatically detects TCP vs SSL/TLS without requiring `--tls` (explicit `--tls` / `--no-tls` remain supported).
+- Supports running **CPU (RandomX / Zecnero)** and **GPU (Autolykos2 / Octopus)** instances simultaneously on the same machine.
+- In mixed GPU rigs on **Octopus**, GPUs with insufficient VRAM (e.g. 8 GB cards) are skipped cleanly without stopping compatible 10 GB+ GPUs.
 - The 1.0% developer fee runs a 60-second round at startup and once every 100 minutes of active mining (60 s dev / 5,940 s user). Initialization, pauses, and reconnect waits never count toward the fee.
 
 ---
@@ -25,9 +27,9 @@ High-performance **CPU & NVIDIA GPU** cryptocurrency miner for **Windows x64**, 
 
 Download the latest release and verify integrity with `SHA256SUMS.txt` from the [Releases](https://github.com/super-full/rigs-miner/releases/latest) page:
 
-- **Windows x64:** `rigsminer-1.4.1-windows-x64.zip`
-- **Linux x64:** `rigsminer-1.4.1-linux-x64.tar.gz`
-- **HiveOS Custom Miner:** `rigsminer-1.4.1.tar.gz`
+- **Windows x64:** `rigsminer-1.5.0-windows-x64.zip`
+- **Linux x64:** `rigsminer-1.5.0-linux-x64.tar.gz`
+- **HiveOS Custom Miner:** `rigsminer-1.5.0.tar.gz`
 - **Checksums:** `SHA256SUMS.txt`
 
 ---
@@ -36,18 +38,21 @@ Download the latest release and verify integrity with `SHA256SUMS.txt` from the 
 
 ### Windows x64
 
-1. Extract `rigsminer-1.4.1-windows-x64.zip`.
-2. Edit `start-xmr.bat` / `start-zecnero.bat` (CPU) or `start-ergo.bat` (NVIDIA GPU) with your pool, wallet, and worker name, or run directly:
+1. Extract `rigsminer-1.5.0-windows-x64.zip`.
+2. Edit `start-xmr.bat` / `start-zecnero.bat` (CPU) or `start-ergo.bat` / `start-cfx.bat` (NVIDIA GPU) with your pool, wallet, and worker name, or run directly:
 
 ```bat
 REM CPU — RandomX
-rigsminer.exe --algo randomx --pool stratum+ssl://YOUR_POOL:PORT --wallet YOUR_WALLET --worker rig1
+rigsminer.exe --algo randomx --pool YOUR_POOL:PORT --wallet YOUR_WALLET --worker rig1
 
 REM CPU — Zecnero (ZMR)
-rigsminer.exe --algo randomzecnero --pool stratum+ssl://YOUR_ZECNERO_POOL:PORT --wallet YOUR_ZECNERO_WALLET.rig1 --huge-pages
+rigsminer.exe --algo randomzecnero --pool YOUR_ZECNERO_POOL:PORT --wallet YOUR_ZECNERO_WALLET.rig1 --huge-pages
 
 REM NVIDIA GPU — Autolykos2 (Ergo)
 rigsminer.exe --algo autolykos2 --pool YOUR_ERGO_POOL:PORT --wallet YOUR_ERGO_WALLET --worker rig1 --gpus 0
+
+REM NVIDIA GPU — Octopus (Conflux CFX)
+rigsminer.exe --algo octopus --pool YOUR_CFX_POOL:PORT --wallet YOUR_CFX_WALLET --worker rig1 --gpus 0
 ```
 
 > Run as **Administrator** for automatic Huge Pages, MSR optimization, and GPU clock/power controls (all settings are automatically restored on exit).
@@ -55,18 +60,21 @@ rigsminer.exe --algo autolykos2 --pool YOUR_ERGO_POOL:PORT --wallet YOUR_ERGO_WA
 ### Linux x64
 
 ```bash
-tar -xzf rigsminer-1.4.1-linux-x64.tar.gz
-cd rigsminer-1.4.1-linux-x64
+tar -xzf rigsminer-1.5.0-linux-x64.tar.gz
+cd rigsminer-1.5.0-linux-x64
 
 # CPU — RandomX
 sudo ./setup-linux.sh   # optional: prepares Huge Pages and MSR access
-./rigsminer --algo randomx --pool stratum+ssl://YOUR_POOL:PORT --wallet YOUR_WALLET --worker rig1
+./rigsminer --algo randomx --pool YOUR_POOL:PORT --wallet YOUR_WALLET --worker rig1
 
 # CPU — Zecnero (ZMR)
-./rigsminer --algo randomzecnero --pool stratum+ssl://YOUR_ZECNERO_POOL:PORT --wallet YOUR_ZECNERO_WALLET.rig1 --huge-pages
+./rigsminer --algo randomzecnero --pool YOUR_ZECNERO_POOL:PORT --wallet YOUR_ZECNERO_WALLET.rig1 --huge-pages
 
 # NVIDIA GPU — Autolykos2 (Ergo)
 ./rigsminer --algo autolykos2 --pool YOUR_ERGO_POOL:PORT --wallet YOUR_ERGO_WALLET --worker rig1 --gpus 0
+
+# NVIDIA GPU — Octopus (Conflux CFX)
+./rigsminer --algo octopus --pool YOUR_CFX_POOL:PORT --wallet YOUR_CFX_WALLET --worker rig1 --gpus 0
 ```
 
 ### HiveOS (Custom Miner)
@@ -76,12 +84,12 @@ In your HiveOS **Flight Sheet** → **Custom** miner → **Setup Miner Config**:
 | Field | Value |
 | --- | --- |
 | **Miner name** | `rigsminer` *(auto-filled from URL)* |
-| **Installation URL** | `https://github.com/super-full/rigs-miner/releases/download/v1.4.1/rigsminer-1.4.1.tar.gz` |
-| **Hash algorithm** | `randomx`, `randomzecnero`, or `autolykos2` |
-| **Wallet and worker template** | `%WAL%.%WORKER_NAME%` |
-| **Pool URL** | `stratum+ssl://YOUR_POOL:PORT` *(or `YOUR_POOL:PORT` for TCP)* |
+| **Installation URL** | `https://github.com/super-full/rigs-miner/releases/download/v1.5.0/rigsminer-1.5.0.tar.gz` |
+| **Hash algorithm** | `randomx`, `randomzecnero`, `autolykos2`, or `octopus` |
+| **Wallet and worker template** | `%WAL%.%WORKER_NAME%` *(or `%WAL%/%WORKER_NAME%` for Kryptex)* |
+| **Pool URL** | `YOUR_POOL:PORT` *(TCP and SSL/TLS are auto-detected)* |
 | **Pass** | `x` |
-| **Extra config arguments** | *(optional, e.g. `--threads 16` for CPU, or `--lock-cclock 1400 --lock-mclock 5001 --power-limit 170` for GPU)* |
+| **Extra config arguments** | *(optional, e.g. `--threads 16` for CPU, or `--lock-cclock 1400 --cclock-offset 150 --mclock-offset 2000` for GPU)* |
 
 ---
 
@@ -95,12 +103,12 @@ Usage: rigsminer --algo ALGO --pool HOST:PORT --wallet ADDRESS [OPTIONS]
 
 | Option | Description |
 | --- | --- |
-| `--algo ALGO` | Algorithm: `randomx` / `rx/0` (default), `rx/2`, `randomzecnero` / `rx/zecnero2`, or `autolykos2` / `ergo` |
-| `--pool URL` | Pool address (`host:port`, `stratum+tcp://host:port`, or `stratum+ssl://host:port`) |
+| `--algo ALGO` | Algorithm: `randomx` / `rx/0` (default), `rx/2`, `randomzecnero` / `rx/zecnero2`, `autolykos2` / `ergo`, or `octopus` |
+| `--pool URL` | Pool address (`host:port`, `stratum+tcp://host:port`, or `stratum+ssl://host:port`; TCP/TLS auto-detected) |
 | `--wallet ADDR` | Mining wallet / pool username |
 | `--pass TEXT` | Pool password (default: `x`) |
 | `--worker NAME` | Worker identifier (`rigid`) |
-| `--tls` / `--no-tls` | Enable or disable SSL/TLS Stratum transport |
+| `--tls` / `--no-tls` | Force SSL/TLS or plain TCP Stratum transport (optional; auto-detected by default) |
 | `--threads N` | Number of CPU mining threads (default: automatic L3-aware selection) |
 | `--init-threads N` | Number of dataset initialization threads |
 | `--huge-pages` / `--no-huge-pages` | Require or disable OS Large / Huge Pages (default: automatic with fallback) |
@@ -115,7 +123,7 @@ Usage: rigsminer --algo ALGO --pool HOST:PORT --wallet ADDRESS [OPTIONS]
 | `--check-config` | Validate configuration and exit without mining or connecting |
 | `--help` | Show CLI usage summary |
 
-### NVIDIA GPU Options (`--algo autolykos2`)
+### NVIDIA GPU Options (`--algo autolykos2`, `--algo octopus`)
 
 All GPU clock, offset, fan, and power-limit settings are applied via NVML (requires root/Administrator) and **automatically restored to their original state on exit**.
 
@@ -124,10 +132,10 @@ All GPU clock, offset, fan, and power-limit settings are applied via NVML (requi
 | `--gpus IDS` | Comma-separated NVIDIA GPU indices to mine on (e.g. `--gpus 0` or `--gpus 0,1`; default: all) |
 | `--lock-cclock MHZ` | Lock GPU core clock in MHz (e.g. `--lock-cclock 1400`) |
 | `--lock-mclock MHZ` | Lock GPU memory clock in MHz (e.g. `--lock-mclock 5001`) |
-| `--cclock-offset MHZ` | Signed GPU core clock offset in MHz (e.g. `--cclock-offset 200` or `-100`) |
-| `--mclock-offset MHZ` | Signed GPU memory clock offset in MHz (e.g. `--mclock-offset 1000`) |
+| `--cclock-offset MHZ` | Signed GPU core clock offset in MHz (e.g. `--cclock-offset 150` or `-100`) |
+| `--mclock-offset MHZ` | Signed GPU memory clock offset in MHz using standard NVML/HiveOS 2× scale (e.g. `--mclock-offset 2000` = `+1000 MHz` effective on both Linux & Windows) |
 | `--fan 0-100` | Fixed GPU fan speed percentage (e.g. `--fan 70`; restores auto fan on exit) |
-| `--power-limit WATTS` | GPU power limit in Watts (e.g. `--power-limit 100`) |
+| `--power-limit WATTS` | GPU power limit in Watts (e.g. `--power-limit 105`) |
 
 ---
 
