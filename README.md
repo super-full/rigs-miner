@@ -28,9 +28,9 @@ High-performance **CPU & NVIDIA GPU** cryptocurrency miner for **Windows x64**, 
 
 Download the latest release and verify integrity with `SHA256SUMS.txt` from the [Releases](https://github.com/super-full/rigs-miner/releases/latest) page:
 
-- **Windows x64:** `rigsminer-1.6.1-windows-x64.zip`
-- **Linux x64:** `rigsminer-1.6.1-linux-x64.tar.gz`
-- **HiveOS Custom Miner:** `rigsminer-1.6.1.tar.gz`
+- **Windows x64:** `rigsminer-1.6.2-windows-x64.zip`
+- **Linux x64:** `rigsminer-1.6.2-linux-x64.tar.gz`
+- **HiveOS Custom Miner:** `rigsminer-1.6.2.tar.gz`
 - **Checksums:** `SHA256SUMS.txt`
 
 ---
@@ -39,7 +39,7 @@ Download the latest release and verify integrity with `SHA256SUMS.txt` from the 
 
 ### Windows x64
 
-1. Extract `rigsminer-1.6.1-windows-x64.zip`.
+1. Extract `rigsminer-1.6.2-windows-x64.zip`.
 2. Edit the included `.bat` templates or run directly:
 
 ```bat
@@ -64,8 +64,8 @@ rigsminer.exe --algo tenq --pool stratum2+tls://YOUR_TRAI_POOL:PORT --wallet YOU
 ### Linux x64
 
 ```bash
-tar -xzf rigsminer-1.6.1-linux-x64.tar.gz
-cd rigsminer-1.6.1-linux-x64
+tar -xzf rigsminer-1.6.2-linux-x64.tar.gz
+cd rigsminer-1.6.2-linux-x64
 
 # CPU — RandomX
 sudo ./setup-linux.sh   # optional: prepares Huge Pages and MSR access
@@ -91,7 +91,7 @@ In your HiveOS **Flight Sheet** → **Custom** miner → **Setup Miner Config**:
 | Field | Value |
 | --- | --- |
 | **Miner name** | `rigsminer` *(auto-filled from URL)* |
-| **Installation URL** | `https://github.com/super-full/rigs-miner/releases/download/v1.6.1/rigsminer-1.6.1.tar.gz` |
+| **Installation URL** | `https://github.com/super-full/rigs-miner/releases/download/v1.6.2/rigsminer-1.6.2.tar.gz` |
 | **Hash algorithm** | `randomx`, `randomzecnero`, `autolykos2`, `octopus`, or leave blank and pass `--algo tenq` in *Extra config arguments* |
 | **Wallet and worker template** | `%WAL%.%WORKER_NAME%` *(or `%WAL%/%WORKER_NAME%` for Kryptex)* |
 | **Pool URL** | `YOUR_POOL:PORT` or `stratum2+tls://YOUR_TRAI_POOL:PORT` *(TCP, SSL/TLS, and Stratum V2 are auto-detected)* |
