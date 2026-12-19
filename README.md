@@ -14,10 +14,11 @@ High-performance **CPU & NVIDIA GPU** cryptocurrency miner for **Windows x64**, 
 | RandomX v2 | `rx/2` | CPU (x64) | **1.0%** |
 | Zecnero (ZMR) | `randomzecnero` / `rx/zecnero2` | CPU (x64) | **1.0%** |
 | Autolykos2 (Ergo) | `autolykos2` / `ergo` | NVIDIA GPU (GTX 10xx – RTX 50xx, 8 GB+ VRAM) | **1.0%** |
-| Octopus (Conflux CFX) | `octopus` | NVIDIA GPU (RTX 20xx – RTX 50xx, 10 GB+ VRAM) | **1.0%** |
+| Octopus (Conflux CFX) | `octopus` / `cfx` | NVIDIA GPU (RTX 20xx – RTX 50xx, 10 GB+ VRAM) | **1.0%** |
+| TenQ (Tenrai TRAI) | `tenq` / `tenrai` / `trai` | NVIDIA GPU (RTX 30xx / 40xx / 50xx) | **1.0%** |
 
-- **Automatic TCP / SSL (TLS) detection:** paste any pool address (`host:port`, `stratum+tcp://...`, or `stratum+ssl://...`) and RigsMiner automatically detects TCP vs SSL/TLS without requiring `--tls` (explicit `--tls` / `--no-tls` remain supported).
-- Supports running **CPU (RandomX / Zecnero)** and **GPU (Autolykos2 / Octopus)** instances simultaneously on the same machine.
+- **Automatic TCP / SSL (TLS) & Stratum V2 detection:** paste any pool address (`host:port`, `stratum+tcp://...`, `stratum+ssl://...`, `stratum+tls://...`, or `stratum2+tls://...` for Tenrai Stratum V2 TLS 1.3) and RigsMiner automatically selects the right transport without requiring `--tls` (explicit `--tls` / `--no-tls` remain supported).
+- Supports running **CPU (RandomX / Zecnero)** and **GPU (Autolykos2 / Octopus / TenQ)** instances simultaneously on the same machine.
 - In mixed GPU rigs on **Octopus**, GPUs with insufficient VRAM (e.g. 8 GB cards) are skipped cleanly without stopping compatible 10 GB+ GPUs.
 - The 1.0% developer fee runs a 60-second round at startup and once every 100 minutes of active mining (60 s dev / 5,940 s user). Initialization, pauses, and reconnect waits never count toward the fee.
 
@@ -27,9 +28,9 @@ High-performance **CPU & NVIDIA GPU** cryptocurrency miner for **Windows x64**, 
 
 Download the latest release and verify integrity with `SHA256SUMS.txt` from the [Releases](https://github.com/super-full/rigs-miner/releases/latest) page:
 
-- **Windows x64:** `rigsminer-1.5.0-windows-x64.zip`
-- **Linux x64:** `rigsminer-1.5.0-linux-x64.tar.gz`
-- **HiveOS Custom Miner:** `rigsminer-1.5.0.tar.gz`
+- **Windows x64:** `rigsminer-1.6.1-windows-x64.zip`
+- **Linux x64:** `rigsminer-1.6.1-linux-x64.tar.gz`
+- **HiveOS Custom Miner:** `rigsminer-1.6.1.tar.gz`
 - **Checksums:** `SHA256SUMS.txt`
 
 ---
@@ -38,8 +39,8 @@ Download the latest release and verify integrity with `SHA256SUMS.txt` from the 
 
 ### Windows x64
 
-1. Extract `rigsminer-1.5.0-windows-x64.zip`.
-2. Edit `start-xmr.bat` / `start-zecnero.bat` (CPU) or `start-ergo.bat` / `start-cfx.bat` (NVIDIA GPU) with your pool, wallet, and worker name, or run directly:
+1. Extract `rigsminer-1.6.1-windows-x64.zip`.
+2. Edit the included `.bat` templates or run directly:
 
 ```bat
 REM CPU — RandomX
@@ -53,6 +54,9 @@ rigsminer.exe --algo autolykos2 --pool YOUR_ERGO_POOL:PORT --wallet YOUR_ERGO_WA
 
 REM NVIDIA GPU — Octopus (Conflux CFX)
 rigsminer.exe --algo octopus --pool YOUR_CFX_POOL:PORT --wallet YOUR_CFX_WALLET --worker rig1 --gpus 0
+
+REM NVIDIA GPU — TenQ (Tenrai TRAI, Stratum V2 TLS)
+rigsminer.exe --algo tenq --pool stratum2+tls://YOUR_TRAI_POOL:PORT --wallet YOUR_TRAI_WALLET.rig1
 ```
 
 > Run as **Administrator** for automatic Huge Pages, MSR optimization, and GPU clock/power controls (all settings are automatically restored on exit).
@@ -60,8 +64,8 @@ rigsminer.exe --algo octopus --pool YOUR_CFX_POOL:PORT --wallet YOUR_CFX_WALLET 
 ### Linux x64
 
 ```bash
-tar -xzf rigsminer-1.5.0-linux-x64.tar.gz
-cd rigsminer-1.5.0-linux-x64
+tar -xzf rigsminer-1.6.1-linux-x64.tar.gz
+cd rigsminer-1.6.1-linux-x64
 
 # CPU — RandomX
 sudo ./setup-linux.sh   # optional: prepares Huge Pages and MSR access
@@ -75,6 +79,9 @@ sudo ./setup-linux.sh   # optional: prepares Huge Pages and MSR access
 
 # NVIDIA GPU — Octopus (Conflux CFX)
 ./rigsminer --algo octopus --pool YOUR_CFX_POOL:PORT --wallet YOUR_CFX_WALLET --worker rig1 --gpus 0
+
+# NVIDIA GPU — TenQ (Tenrai TRAI, Stratum V2 TLS)
+./rigsminer --algo tenq --pool stratum2+tls://YOUR_TRAI_POOL:PORT --wallet YOUR_TRAI_WALLET.rig1
 ```
 
 ### HiveOS (Custom Miner)
@@ -84,12 +91,12 @@ In your HiveOS **Flight Sheet** → **Custom** miner → **Setup Miner Config**:
 | Field | Value |
 | --- | --- |
 | **Miner name** | `rigsminer` *(auto-filled from URL)* |
-| **Installation URL** | `https://github.com/super-full/rigs-miner/releases/download/v1.5.0/rigsminer-1.5.0.tar.gz` |
-| **Hash algorithm** | `randomx`, `randomzecnero`, `autolykos2`, or `octopus` |
+| **Installation URL** | `https://github.com/super-full/rigs-miner/releases/download/v1.6.1/rigsminer-1.6.1.tar.gz` |
+| **Hash algorithm** | `randomx`, `randomzecnero`, `autolykos2`, `octopus`, or leave blank and pass `--algo tenq` in *Extra config arguments* |
 | **Wallet and worker template** | `%WAL%.%WORKER_NAME%` *(or `%WAL%/%WORKER_NAME%` for Kryptex)* |
-| **Pool URL** | `YOUR_POOL:PORT` *(TCP and SSL/TLS are auto-detected)* |
+| **Pool URL** | `YOUR_POOL:PORT` or `stratum2+tls://YOUR_TRAI_POOL:PORT` *(TCP, SSL/TLS, and Stratum V2 are auto-detected)* |
 | **Pass** | `x` |
-| **Extra config arguments** | *(optional, e.g. `--threads 16` for CPU, or `--lock-cclock 1400 --cclock-offset 150 --mclock-offset 2000` for GPU)* |
+| **Extra config arguments** | *(e.g. `--algo tenq` for Tenrai, `--threads 16` for CPU, or `--lock-cclock 2000 --power-limit 150` for GPU)* |
 
 ---
 
@@ -103,8 +110,8 @@ Usage: rigsminer --algo ALGO --pool HOST:PORT --wallet ADDRESS [OPTIONS]
 
 | Option | Description |
 | --- | --- |
-| `--algo ALGO` | Algorithm: `randomx` / `rx/0` (default), `rx/2`, `randomzecnero` / `rx/zecnero2`, `autolykos2` / `ergo`, or `octopus` |
-| `--pool URL` | Pool address (`host:port`, `stratum+tcp://host:port`, or `stratum+ssl://host:port`; TCP/TLS auto-detected) |
+| `--algo ALGO` | Algorithm: `randomx` / `rx/0` (default), `rx/2`, `randomzecnero` / `rx/zecnero2`, `autolykos2` / `ergo`, `octopus` / `cfx`, or `tenq` / `tenrai` / `trai` |
+| `--pool URL` | Pool address (`host:port`, `stratum+tcp://...`, `stratum+ssl://...`, `stratum+tls://...`, or `stratum2+tls://...`; TCP/TLS auto-detected) |
 | `--wallet ADDR` | Mining wallet / pool username |
 | `--pass TEXT` | Pool password (default: `x`) |
 | `--worker NAME` | Worker identifier (`rigid`) |
@@ -123,7 +130,7 @@ Usage: rigsminer --algo ALGO --pool HOST:PORT --wallet ADDRESS [OPTIONS]
 | `--check-config` | Validate configuration and exit without mining or connecting |
 | `--help` | Show CLI usage summary |
 
-### NVIDIA GPU Options (`--algo autolykos2`, `--algo octopus`)
+### NVIDIA GPU Options (`--algo autolykos2`, `--algo octopus`, `--algo tenq`)
 
 All GPU clock, offset, fan, and power-limit settings are applied via NVML (requires root/Administrator) and **automatically restored to their original state on exit**.
 
